@@ -281,6 +281,18 @@ module.exports = class requestSessionsHelper {
 				)
 			}
 
+			// Search on the request title, before pagination so count stays correct
+			const searchText = String(query.searchText || '')
+				.trim()
+				.toLowerCase()
+			if (searchText) {
+				combinedData = combinedData.filter((session) =>
+					String(session.title || '')
+						.toLowerCase()
+						.includes(searchText)
+				)
+			}
+
 			// Sort combined data by created_at in descending order (most recent first)
 			combinedData.sort((a, b) => {
 				const dateA = new Date(a.created_at)
